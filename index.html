@@ -65,7 +65,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 
-const D={"walls": [[-7.715, -4.19, -7.235, -3.91], [-5.965, -4.19, -3.835, -3.91], [-1.615, -4.19, 2.065, -3.91], [4.285, -4.19, 6.365, -3.91], [7.285, -4.19, 7.715, -3.91], [-7.715, -4.19, -7.435, -3.61], [-7.715, -0.39, -7.435, 4.19], [7.435, -4.19, 7.715, -3.61], [7.435, -0.39, 7.715, 4.19], [-7.715, 3.91, -6.035, 4.19], [-4.015, 3.91, 0.165, 4.19], [0.785, 3.91, 4.865, 4.19], [6.585, 3.91, 7.715, 4.19], [-5.735, -4.11, -5.615, -2.99], [-5.735, -2.31, -5.615, 0.07], [0.175, -4.14, 0.355, 0.1], [6.025, -4.11, 6.145, -1.59], [6.025, -0.91, 6.145, 0.07], [-7.675, -0.09, -0.875, 0.11], [-0.275, -0.09, 1.125, 0.11], [1.725, -0.09, 7.675, 0.11], [-2.535, -0.05, -2.415, 0.31], [-2.535, 1.04, -2.415, 4.11], [-2.535, 1.59, -1.315, 1.71], [-0.635, 1.59, -0.195, 1.71], [-0.315, 1.59, -0.195, 4.11], [2.615, 1.84, 3.815, 1.96], [2.615, 1.84, 2.735, 2.26], [2.615, 2.89, 2.735, 4.11], [3.695, -0.05, 3.815, 0.31], [3.695, 1.04, 3.815, 4.11]], "floors": [["Коридор", "wood", -2.475, 0.01, 3.755, 4.05], ["Гостиная", "wood", -5.675, -4.05, 0.265, 0.01], ["Спальня", "wood", 0.265, -4.05, 6.085, 0.01], ["Спальня.2", "wood", -7.575, 0.01, -2.475, 4.05], ["Кухня", "wood", 3.755, 0.01, 7.575, 4.05], ["Лоджия", "deck", -7.575, -4.05, -5.675, 0.01], ["Лоджия.2", "deck", 6.085, -4.05, 7.575, 0.01], ["Ванная", "tile", -2.475, 1.65, -0.255, 4.05], ["Санузел", "tile", 2.675, 1.9, 3.755, 4.05]]};
+const D={"walls": [[-7.775, -4.25, -7.295, -3.97], [-6.025, -4.25, -3.795, -3.97], [-1.675, -4.25, 2.005, -3.97], [4.225, -4.25, 6.355, -3.97], [7.325, -4.25, 7.775, -3.97], [-7.775, -4.25, -7.495, -3.77], [-7.775, -0.35, -7.495, 0.13], [-7.775, -0.15, -6.775, 0.13], [-7.055, -0.15, -6.775, 0.63], [-7.055, 3.35, -6.775, 4.25], [7.495, -4.25, 7.775, -3.77], [7.495, -0.35, 7.775, 1.03], [7.495, 3.15, 7.775, 4.25], [-7.055, 3.97, 0.705, 4.25], [1.325, 3.97, 7.775, 4.25], [-5.795, -4.17, -5.675, -3.85], [-5.795, -1.07, -5.675, 0.05], [0.145, -4.2, 0.325, 0.08], [6.025, -4.17, 6.145, -3.85], [6.025, -1.27, 6.145, 0.05], [-7.735, -0.11, -0.585, 0.09], [0.015, -0.11, 0.765, 0.09], [1.365, -0.11, 7.735, 0.09], [-1.895, -0.07, -1.775, 0.25], [-1.895, 0.93, -1.775, 4.17], [-1.895, 1.51, 0.445, 1.63], [0.325, 1.51, 0.445, 1.85], [0.325, 2.43, 0.445, 4.17], [2.055, 2.03, 2.175, 4.17], [2.755, 1.33, 3.815, 1.45], [3.695, -0.07, 3.815, 0.25], [3.695, 0.93, 3.815, 4.17]], "floors": [["Комната", "wood", -5.735, -4.11, 0.235, -0.01], ["Комната.2", "wood", 0.235, -4.11, 6.085, -0.01], ["Коридор", "wood", -1.835, -0.01, 3.755, 4.11], ["Комната.3", "wood", -6.915, -0.01, -1.835, 4.11], ["Кухня", "wood", 3.755, -0.01, 7.635, 4.11], ["Лоджия", "deck", -7.635, -4.11, -5.735, -0.01], ["Лоджия.2", "deck", 6.085, -4.11, 7.635, -0.01], ["Ванная", "tile", -1.835, 1.57, 0.385, 4.11], ["Санузел", "tile", 2.115, 1.39, 3.755, 4.11]]};
 const H=2.8, EYE=1.6, R=0.22;
 const stage=document.getElementById('stage'),cv=document.getElementById('c');
 const isTouch=matchMedia('(pointer:coarse)').matches; if(isTouch)stage.classList.add('touch');
@@ -100,10 +100,10 @@ const addCol=(x0,z0,x1,z1,on=()=>true)=>colliders.push({x0,z0,x1,z1,on});
 // full-height walls
 for(const [x0,z0,x1,z1] of D.walls){box(x0,0,z0,x1,H,z1,mWall);addCol(x0,z0,x1,z1);}
 // headers over openings / doors (x0,z0,x1,z1,yBottom)
-const HDR=[[-5.735, -3.05, -5.615, -2.25, 2.15], [6.025, -1.65, 6.145, -0.85, 2.15], [-0.975, -0.09, -0.175, 0.11, 2.15], [1.025, -0.09, 1.825, 0.11, 2.15], [-2.535, 0.25, -2.415, 1.1, 2.15], [-1.375, 1.59, -0.575, 1.71, 2.15], [2.615, 2.2, 2.735, 2.95, 2.15], [3.695, 0.25, 3.815, 1.1, 2.15], [0.025, 3.91, 0.925, 4.19, 2.15]];
+const HDR=[[-5.795, -3.11, -5.675, -2.31, 2.15], [6.025, -2.01, 6.145, -1.21, 2.15], [-0.685, -0.11, 0.115, 0.09, 2.15], [0.665, -0.11, 1.465, 0.09, 2.15], [-1.895, 0.19, -1.775, 0.99, 2.15], [0.325, 1.79, 0.445, 2.49, 2.15], [3.695, 0.19, 3.815, 0.99, 2.15], [0.565, 3.97, 1.465, 4.25, 2.15]];
 for(const [x0,z0,x1,z1,y] of HDR)box(x0,y,z0,x1,H,z1,mWall);
 // windows & glass partitions: [x0,x1,zc,thick]
-const WIN=[[-7.375, -5.825, -4.05, 0.28, "x"], [-3.975, -1.475, -4.05, 0.28, "x"], [1.925, 4.425, -4.05, 0.28, "x"], [6.225, 7.425, -4.05, 0.28, "x"], [-3.75, -0.25, -7.575, 0.28, "z"], [-3.75, -0.25, 7.575, 0.28, "z"], [-6.175, -3.875, 4.05, 0.28, "x"], [4.725, 6.725, 4.05, 0.28, "x"]];
+const WIN=[[-7.435, -5.885, -4.11, 0.28, "x"], [-3.935, -1.535, -4.11, 0.28, "x"], [1.865, 4.365, -4.11, 0.28, "x"], [6.215, 7.465, -4.11, 0.28, "x"], [-3.91, -0.21, -7.635, 0.28, "z"], [0.49, 3.49, -6.915, 0.28, "z"], [-3.91, -0.21, 7.635, 0.28, "z"], [0.89, 3.29, 7.635, 0.28, "z"], [-3.91, -3.11, -5.735, 0.12, "z"], [-2.31, -1.01, -5.735, 0.12, "z"], [-3.91, -2.01, 6.085, 0.12, "z"]];
 const LOW=0.03,TOP=H-0.32;
 for(const [a0,a1,c,t,ax] of WIN){
   const B_=(p0,y0,q0,p1,y1,q1,m,par,sh)=>ax==='x'?box(p0,y0,q0,p1,y1,q1,m,par,sh):box(q0,y0,p0,q1,y1,p1,m,par,sh);
@@ -114,7 +114,7 @@ for(const [a0,a1,c,t,ax] of WIN){
 }
 const sl={open:false,t:0,g:new THREE.Group()};
 // ceilings
-const ceils=[];for(const [x0,z0,x1,z1] of [[-7.725,-4.2,7.725,4.2]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mCeil);p.rotation.x=Math.PI/2;p.position.set((x0+x1)/2,H,(z0+z1)/2);p.receiveShadow=true;walkG.add(p);ceils.push(p);}
+const ceils=[];for(const [x0,z0,x1,z1] of [[-7.785,-4.26,7.765,4.25]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mCeil);p.rotation.x=Math.PI/2;p.position.set((x0+x1)/2,H,(z0+z1)/2);p.receiveShadow=true;walkG.add(p);ceils.push(p);}
 
 // ---------- doors: hinge(x,z), axis 'x'|'z' (leaf runs along), width, dir(+1/-1 swing), open init
 const doors=[];
@@ -132,15 +132,14 @@ function door(hx,hz,axis,w,sign,swing,open,mat=mLeaf,locked=false){
   addCol(Math.min(hx,x1)-0.04,Math.min(hz,z1)-0.04,Math.max(hx,x1)+0.04,Math.max(hz,z1)+0.04,()=>d.t<0.5);
   doors.push(d);return d;
 }
-door(-5.675,-3.05,'z',0.8,1,1,false);
-door(6.085,-1.65,'z',0.8,1,-1,false);
-door(-0.975,0.01,'x',0.8,1,1,true);
-door(1.825,0.01,'x',0.8,-1,-1,true);
-door(-2.475,1.1,'z',0.85,-1,1,true);
-door(-1.375,1.65,'x',0.8,1,1,false);
-door(2.675,2.2,'z',0.75,1,-1,false);
-door(3.755,1.1,'z',0.85,-1,-1,true);
-door(0.025,4.05,'x',0.9,1,-1,false,mEntry,true);
+door(-5.735,-3.11,'z',0.8,1,1,false);
+door(6.085,-2.01,'z',0.8,1,-1,false);
+door(-0.685,-0.01,'x',0.8,1,1,true);
+door(1.465,-0.01,'x',0.8,-1,-1,true);
+door(-1.835,0.99,'z',0.8,-1,1,true);
+door(0.385,1.79,'z',0.7,1,1,false);
+door(3.755,0.99,'z',0.8,-1,-1,true);
+door(0.565,4.11,'x',0.9,1,-1,false,mEntry,true);
 function applyDoor(d){const a=d.t*Math.PI/2*d.swing;d.piv.rotation.y=(d.axis==='x'?1:1)*a*(d.sign);}
 
 // ---------- curtains: [x0,x1,z,side(+1 = room on +z)]
@@ -152,21 +151,21 @@ function curtain(x0,x1,z){
     g.position.set(s?x1:x0,0,z);walkG.add(g);const c={g,w,t:0,open:true};m.userData.act='curtain';m.userData.cur=c;curtains.push(c);}
   box(x0-0.1,TOP-0.06,z-0.01,x1+0.1,TOP-0.04,z+0.01,mHandle);
 }
-curtain(-3.975,-1.475,-3.8);curtain(1.925,4.425,-3.8);curtain(-6.175,-3.875,3.8);curtain(4.725,6.725,3.8);
+curtain(-3.935,-1.535,-3.86);curtain(1.865,4.365,-3.86);
 const curGroups=[];for(let i=0;i<curtains.length;i+=2)curGroups.push([curtains[i],curtains[i+1]]);
 function applyCur(c){c.g.scale.x=0.12+0.88*c.t;}
 
 // ---------- room lamps
 const ROOMS=[
-{n:'Коридор',a:'13,3 м²',lab:[1.225,0.8],p:[0.475,3.35],yaw:0,lamp:[1.025,0.85]},
-{n:'Гостиная',a:'22,4 м²',lab:[-2.705,-2.02],p:[-0.575,-0.55],yaw:0.93,lamp:[-2.705,-2.05]},
-{n:'Спальня',a:'22,0 м²',lab:[3.175,-2.02],p:[1.425,-0.55],yaw:-0.93,lamp:[3.175,-2.05]},
-{n:'Спальня',a:'18,5 м²',lab:[-5.025,2.05],p:[-2.975,0.7],yaw:2.21,lamp:[-5.025,2.05]},
-{n:'Ванная',a:'4,7 м²',lab:[-1.365,2.85],p:[-0.975,2.05],yaw:3.14159,lamp:[-1.375,2.85]},
-{n:'Санузел',a:'2,3 м²',lab:[3.215,2.95],p:[3.025,2.65],yaw:3.14159,lamp:[3.215,2.95]},
-{n:'Кухня',a:'14,3 м²',lab:[5.665,2.05],p:[4.325,0.7],yaw:-2.21,lamp:[5.625,1.95]},
-{n:'Лоджия',a:'2,8 м²',lab:[-6.625,-1.45],p:[-6.375,-2.65],yaw:1.5708,lamp:null},
-{n:'Лоджия',a:'2,4 м²',lab:[6.825,-2.85],p:[6.825,-1.15],yaw:0,lamp:null}
+{n:'Коридор',a:'13,3 м²',lab:[1.465,0.74],p:[1.015,3.49],yaw:0,lamp:[1.365,0.79]},
+{n:'Комната',a:'22,4 м²',lab:[-2.735,-2.06],p:[-0.285,-0.61],yaw:0.93,lamp:[-2.735,-2.11]},
+{n:'Комната',a:'22,0 м²',lab:[3.165,-2.06],p:[1.065,-0.61],yaw:-0.93,lamp:[3.165,-2.11]},
+{n:'Комната',a:'18,5 м²',lab:[-4.375,2.09],p:[-2.335,0.59],yaw:2.21,lamp:[-4.375,2.09]},
+{n:'Ванная',a:'4,7 м²',lab:[-0.735,2.89],p:[-0.035,2.14],yaw:2.36,lamp:[-0.735,2.89]},
+{n:'Санузел',a:'2,3 м²',lab:[2.965,2.99],p:[2.765,3.19],yaw:-1.5708,lamp:[2.965,2.99]},
+{n:'Кухня',a:'14,3 м²',lab:[5.665,2.09],p:[4.265,0.59],yaw:-2.21,lamp:[5.665,2.09]},
+{n:'Лоджия',a:'2,8 м²',lab:[-6.685,-1.21],p:[-6.335,-2.71],yaw:1.5708,lamp:null},
+{n:'Лоджия',a:'2,4 м²',lab:[6.865,-0.81],p:[6.865,-1.61],yaw:0,lamp:null}
 ];
 const lamps=[];const mLampOff=M('#f4f2ec',{roughness:.4}),mLampOn=new THREE.MeshStandardMaterial({color:'#fff',emissive:'#ffe2b0',emissiveIntensity:2.2});
 for(const r of ROOMS){if(!r.lamp)continue;const [x,z]=r.lamp;const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.04,32),mLampOff);disc.position.set(x,H-0.02,z);walkG.add(disc);
@@ -188,7 +187,7 @@ const outG=new THREE.Group();outG.visible=false;scene.add(outG);
 
 // ---------- labels (overview)
 for(const r of ROOMS){const el=document.createElement('div');el.className='hs';el.innerHTML='<b>'+r.n+'</b><span>'+r.a+'</span>';const o=new CSS2DObject(el);o.position.set(r.lab[0],0.9,r.lab[1]);scene.add(o);r.lo=o;}
-{const el=document.createElement('div');el.className='hs ent';el.innerHTML='<b>Вход</b>';const o=new CSS2DObject(el);o.position.set(0.475,0.3,4.55);scene.add(o);}
+{const el=document.createElement('div');el.className='hs ent';el.innerHTML='<b>Вход</b>';const o=new CSS2DObject(el);o.position.set(1.015,0.3,4.64);scene.add(o);}
 
 // ---------- model
 let model,hideInWalk=[],stretch=[];
@@ -212,7 +211,7 @@ new GLTFLoader().load('model.glb',g=>{model=g.scene;scene.add(model);
 },e=>{const l=document.getElementById('load');if(l&&e.total)l.textContent='Загружаем модель… '+Math.round(e.loaded/e.total*100)+'%';});
 
 // ---------- modes
-let mode='ov';const P={x:0.475,z:3.35,yaw:0,pitch:-0.05};let walkTarget=null;const hint=document.getElementById('hint');
+let mode='ov';const P={x:1.015,z:3.49,yaw:0,pitch:-0.05};let walkTarget=null;const hint=document.getElementById('hint');
 function setWalkGeo(on){walkG.visible=on;outG.visible=on;for(const o of hideInWalk)o.visible=!on;for(const [o,k] of stretch)o.scale.y=on?k:1;
   for(const r of ROOMS)r.lo.visible=!on;}
 function enterWalk(at){mode='walk';stage.classList.add('walk');setWalkGeo(true);ctr.enabled=false;ctr.autoRotate=false;
@@ -292,7 +291,7 @@ mapc.addEventListener('pointerdown',e=>{e.stopPropagation();const r=mapc.getBoun
 
 // ---------- room detection
 const roomEl=document.getElementById('room');const FL=D.floors.map(f=>({n:f[0],x0:f[2],z0:f[3],x1:f[4],z1:f[5],A:(f[4]-f[2])*(f[5]-f[3])})).sort((a,b)=>a.A-b.A);
-const ROOMINFO={"Коридор": "Коридор<span>13,3 м²</span>", "Гостиная": "Гостиная<span>22,4 м²</span>", "Спальня": "Спальня<span>22,0 м²</span>", "Спальня.2": "Спальня<span>18,5 м²</span>", "Кухня": "Кухня<span>14,3 м²</span>", "Лоджия": "Лоджия<span>2,8 м²</span>", "Лоджия.2": "Лоджия<span>2,4 м²</span>", "Ванная": "Ванная<span>4,7 м²</span>", "Санузел": "Санузел<span>2,3 м²</span>"};
+const ROOMINFO={"Комната": "Комната<span>22,4 м²</span>", "Комната.2": "Комната<span>22,0 м²</span>", "Коридор": "Коридор<span>13,3 м²</span>", "Комната.3": "Комната<span>18,5 м²</span>", "Кухня": "Кухня<span>14,3 м²</span>", "Лоджия": "Лоджия<span>2,8 м²</span>", "Лоджия.2": "Лоджия<span>2,4 м²</span>", "Ванная": "Ванная<span>4,7 м²</span>", "Санузел": "Санузел<span>2,3 м²</span>"};
 let lastRoom='';function roomAt(){for(const f of FL)if(P.x>f.x0&&P.x<f.x1&&P.z>f.z0&&P.z<f.z1)return f.n;return '';}
 
 // ---------- (без компаса)
